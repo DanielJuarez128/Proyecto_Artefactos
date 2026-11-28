@@ -1,0 +1,22 @@
+{
+  "emociones": {
+    "prueba001": {
+      "estado": "bien",
+      "fecha": "2026-11-22",
+      "hora": "23:30"
+    },
+    "prueba002": {
+      "estado": "regular",
+      "fecha": "2026-11-22",
+      "hora": "23:31"
+    }
+  },
+  "correos": {
+    "prueba001": {
+      "tipo": "Prueba de alerta",
+      "estado": "simulado",
+      "fecha": "2026-11-22",
+      "hora": "23:32"
+    }
+  }
+}

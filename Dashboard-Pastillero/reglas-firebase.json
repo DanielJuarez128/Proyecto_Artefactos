@@ -1,0 +1,37 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "emociones": {
+      ".read": "auth != null && auth.uid === 'Hu1gxhA9t3fcvveTVbZAdOJybZI3'",
+      "$registro": {
+        ".write": "auth != null && auth.uid === 'l6DE7F12aVZl1I4Qpr8PH3y6bX63' && !data.exists()",
+        ".validate": "newData.hasChildren(['emocion', 'timestamp']) && newData.child('emocion').isString() && (newData.child('emocion').val() === 'bien' || newData.child('emocion').val() === 'regular' || newData.child('emocion').val() === 'mal' || newData.child('emocion').val() === 'efecto') && newData.child('timestamp').isNumber() && newData.child('timestamp').val() > 0"
+      }
+    },
+    "correos": {
+      ".read": "auth != null && auth.uid === 'Hu1gxhA9t3fcvveTVbZAdOJybZI3'",
+      "$registro": {
+        ".write": "auth != null && auth.uid === 'l6DE7F12aVZl1I4Qpr8PH3y6bX63' && !data.exists()",
+        ".validate": "newData.hasChildren(['motivo', 'estado', 'timestamp']) && newData.child('motivo').isString() && newData.child('estado').val() === 'Aceptado por SMTP' && newData.child('timestamp').isNumber() && newData.child('timestamp').val() > 0"
+      }
+    },
+    "medicamento": {
+      ".read": "auth != null && auth.uid === 'Hu1gxhA9t3fcvveTVbZAdOJybZI3'",
+      ".write": "auth != null && auth.uid === 'Hu1gxhA9t3fcvveTVbZAdOJybZI3' && newData.exists()",
+      ".validate": "newData.hasChildren(['nombre','tomas','dosis','cantidades','inicio']) && newData.child('nombre').isString() && newData.child('nombre').val().length > 0 && newData.child('tomas').isNumber() && newData.child('tomas').val() >= 1 && newData.child('tomas').val() <= 24 && newData.child('dosis').isNumber() && newData.child('dosis').val() >= 1 && newData.child('dosis').val() <= 100 && newData.child('inicio').isNumber() && newData.child('cantidades').hasChildren(['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'])",
+      "cantidades": {
+        "$dia": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+        }
+      }
+    },
+    "aperturas": {
+      ".read": "auth != null && auth.uid === 'Hu1gxhA9t3fcvveTVbZAdOJybZI3'",
+      "$registro": {
+        ".write": "auth != null && auth.uid === 'l6DE7F12aVZl1I4Qpr8PH3y6bX63' && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['dia','timestamp']) && newData.child('timestamp').isNumber() && newData.child('timestamp').val() > 0 && (newData.child('dia').val() === 'lunes' || newData.child('dia').val() === 'martes' || newData.child('dia').val() === 'miercoles' || newData.child('dia').val() === 'jueves' || newData.child('dia').val() === 'viernes' || newData.child('dia').val() === 'sabado' || newData.child('dia').val() === 'domingo')"
+      }
+    }
+  }
+}

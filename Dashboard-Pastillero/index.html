@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Pastillero Inteligente</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <section id="login" class="login">
+    <form id="loginForm" class="login-card">
+      <h1>Pastillero Inteligente</h1>
+      <p>Acceso al monitoreo del paciente</p>
+
+      <input id="email" type="email"
+        placeholder="Correo electrónico" required>
+
+      <input id="password" type="password"
+        placeholder="Contraseña" required>
+
+      <button type="submit">Iniciar sesión</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <header class="header">
+      <div>
+        <h1>Pastillero Inteligente</h1>
+        <p>Dashboard de seguimiento emocional y medicamentos</p>
+      </div>
+      <button id="logoutBtn">Cerrar sesión</button>
+    </header>
+
+<section class="panel" id="medPanel">
+<h2>Control de medicamentos</h2><p>Inventario estimado según aperturas; no confirma la toma del medicamento.</p>
+<form id="medForm" class="med-form">
+<label>Medicamento<input id="medName" required maxlength="100"></label>
+<label>Tomas al día<input id="medTimes" type="number" min="1" max="24" value="2" required></label>
+<label>Pastillas por toma<input id="medDose" type="number" min="1" max="100" value="1" required></label>
+<div class="med-wide"><h3>Pastillas colocadas por compartimiento</h3><div class="med-days"><label>Lunes<input id="med-lunes" type="number" min="0" max="1000" value="0" required></label><label>Martes<input id="med-martes" type="number" min="0" max="1000" value="0" required></label><label>Miércoles<input id="med-miercoles" type="number" min="0" max="1000" value="0" required></label><label>Jueves<input id="med-jueves" type="number" min="0" max="1000" value="0" required></label><label>Viernes<input id="med-viernes" type="number" min="0" max="1000" value="0" required></label><label>Sábado<input id="med-sabado" type="number" min="0" max="1000" value="0" required></label><label>Domingo<input id="med-domingo" type="number" min="0" max="1000" value="0" required></label></div></div>
+<p id="medPreview" class="med-wide"></p><button id="medSave" type="submit" disabled>Guardar nueva carga</button>
+</form><p id="medStatus" role="status">Cargando...</p>
+<div class="med-days" id="medSummary"></div>
+<div class="table-wrap"><table><thead><tr><th>Compartimiento</th><th>Iniciales</th><th>Aperturas</th><th>Restantes estimadas</th><th>Estado</th></tr></thead><tbody id="medRows"></tbody></table></div>
+</section>
+    <section class="panel" id="remPanel">
+      <h2>Horarios de medicación y recordatorios</h2>
+      <p>Audio P1 · Hora de El Salvador (UTC−6). Configura únicamente los horarios indicados para el medicamento.</p>
+      <form id="remForm">
+        <fieldset id="remFields" disabled>
+          <label class="rem-toggle"><input type="checkbox" id="remActive"> Activar recordatorios automáticos</label>
+          <label class="rem-label">Intervalo de repetición<select id="remInterval"><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option></select></label>
+          <h3>Horarios diarios</h3>
+          <div id="remTimes"></div>
+          <div class="rem-actions"><button type="button" id="remAdd">+ Agregar horario</button><button type="submit" id="remSave">Guardar configuración</button></div>
+        </fieldset>
+      </form>
+      <p id="remStatus" role="status" aria-live="polite">Cargando recordatorios...</p>
+      <p class="rem-note">Abrir el compartimiento no confirma la toma del medicamento. Guardar horarios no reinicia el inventario.</p>
+    </section>
+    <section class="stats">
+      <article class="stat">
+        <h3>Me siento bien</h3>
+        <strong id="bien">0</strong>
+      </article>
+
+      <article class="stat">
+        <h3>Me siento regular</h3>
+        <strong id="regular">0</strong>
+      </article>
+
+      <article class="stat">
+        <h3>Me siento mal</h3>
+        <strong id="mal">0</strong>
+      </article>
+
+      <article class="stat">
+        <h3>Medicamento me cayó mal</h3>
+        <strong id="efecto">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Distribución de emociones</h2>
+      <div class="chart-container">
+        <canvas id="emotionChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Historial de emociones</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha y hora</th>
+              <th>Emoción registrada</th>
+            </tr>
+          </thead>
+          <tbody id="emotionHistory">
+            <tr><td colspan="2">Sin registros</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Historial de correos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha y hora</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="emailHistory">
+            <tr><td colspan="3">Sin registros</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
